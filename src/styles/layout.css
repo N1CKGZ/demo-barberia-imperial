@@ -550,22 +550,182 @@
 
   @media (max-width: 767px) {
     :root {
-      --header-h: 68px;
+      --header-h: 64px;
+      --gutter: 1.125rem;
+      --band-py: 2.85rem;
+      --text-display: clamp(2.1rem, 8.6vw, 2.65rem);
+      --text-h2: clamp(1.65rem, 6.8vw, 2.05rem);
+      --text-h3: clamp(1.2rem, 4.8vw, 1.4rem);
+    }
+
+    .header-inner {
+      gap: 0.75rem;
+    }
+
+    .brand-emblem {
+      width: 28px;
+      height: 28px;
+    }
+
+    .brand-name {
+      font-size: 1.1rem;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+    }
+
+    .section-head {
+      margin-bottom: 1.5rem;
+      gap: 0.75rem;
+    }
+
+    .section-head-main {
+      gap: 0.5rem;
+    }
+
+    .section-head-aside {
+      font-size: 0.9375rem;
+      line-height: 1.52;
+    }
+
+    /* Magazine-grade mobile hero fitting headline, CTAs, telemetry, and hero photo on first screen */
+    .hero-band {
+      padding: 1.35rem var(--gutter) 2.25rem;
+    }
+
+    .hero-grid {
+      gap: 1.35rem;
+    }
+
+    .hero-copy {
+      gap: 0.95rem;
+    }
+
+    .hero-lead {
+      font-size: 0.95rem;
+      line-height: 1.48;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.6rem;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+      min-height: 46px;
     }
 
     .hero-telemetry {
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      padding-top: 0.9rem;
+      margin-top: 0.1rem;
     }
 
-    .services-triptych {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
+    .telemetry-item {
+      gap: 0.15rem;
+    }
+
+    .telemetry-label {
+      font-size: 0.75rem;
+      line-height: 1.25;
+    }
+
+    .telemetry-value {
+      font-size: 0.8125rem;
+      line-height: 1.25;
+    }
+
+    .hero-visual {
+      gap: 0.45rem;
+    }
+
+    .hero-visual .editorial-plate.ratio-4-3 {
+      aspect-ratio: 16 / 10;
     }
 
     .plate-caption {
-      flex-direction: column;
-      gap: 0.25rem;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      padding-top: 0.1rem;
+    }
+
+    /* Touch-native edge-to-edge horizontal snap rail for service photography triptych */
+    .services-triptych {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--gutter);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0.85rem;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      padding-bottom: 0.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .services-triptych::-webkit-scrollbar {
+      display: none;
+    }
+
+    .triptych-figure {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+      gap: 0.5rem;
+    }
+
+    .triptych-figcaption {
+      font-size: 0.84rem;
+      padding-bottom: 0.45rem;
+    }
+
+    .services-workspace,
+    .finder-grid,
+    .workshop-grid,
+    .membership-grid,
+    .scheduler-grid,
+    .visit-grid {
+      gap: 1.5rem;
+    }
+
+    .finder-controls {
+      gap: 1.25rem;
+    }
+
+    .scheduler-config {
+      gap: 1.35rem;
+    }
+
+    .membership-editorial,
+    .visit-details {
+      gap: 1rem;
+    }
+
+    .site-footer {
+      padding: 2rem var(--gutter) 2.25rem;
+    }
+
+    .footer-inner {
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+    }
+
+    .footer-nav {
+      gap: 0.15rem 1.15rem;
+    }
+
+    .footer-meta {
+      padding-top: 1.1rem;
+      gap: 0.5rem 1rem;
+      font-size: 0.78rem;
     }
   }
 }
