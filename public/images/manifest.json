@@ -1,0 +1,44 @@
+[
+  {
+    "filename": "hero-imperial.webp",
+    "width": 1600,
+    "height": 1200,
+    "sizeKB": 76.6
+  },
+  {
+    "filename": "service-corte.webp",
+    "width": 1200,
+    "height": 900,
+    "sizeKB": 168.5
+  },
+  {
+    "filename": "service-barba.webp",
+    "width": 1200,
+    "height": 900,
+    "sizeKB": 190.8
+  },
+  {
+    "filename": "service-ritual.webp",
+    "width": 1200,
+    "height": 900,
+    "sizeKB": 139.1
+  },
+  {
+    "filename": "barber-chair.webp",
+    "width": 900,
+    "height": 1200,
+    "sizeKB": 60.6
+  },
+  {
+    "filename": "barber-detail.webp",
+    "width": 900,
+    "height": 1200,
+    "sizeKB": 49.7
+  },
+  {
+    "filename": "lounge-interior.webp",
+    "width": 1600,
+    "height": 900,
+    "sizeKB": 204.2
+  }
+]

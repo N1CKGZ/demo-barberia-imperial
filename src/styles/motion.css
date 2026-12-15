@@ -1,0 +1,105 @@
+@layer motion {
+  /* Native CSS scroll-driven progress bar when supported */
+  @supports (animation-timeline: scroll()) {
+    @keyframes imperial-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress {
+      animation: imperial-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* Native @starting-style transitions for drawer & chair confirmation pass */
+  .mobile-drawer.is-open {
+    @starting-style {
+      transform: translateX(100%);
+    }
+  }
+
+  .drawer-backdrop.is-open {
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .booking-confirmation:not([hidden]) {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 420ms var(--ease-editorial),
+      transform 420ms var(--ease-editorial);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes draw-check-stroke {
+    from {
+      stroke-dashoffset: 36;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .booking-confirmation:not([hidden]) .confirm-check-path {
+    stroke-dasharray: 36;
+    stroke-dashoffset: 0;
+    animation: draw-check-stroke 480ms var(--ease-tactile) 100ms both;
+  }
+
+  /* View Transitions API smooth morphs for ledger & style finder */
+  ::view-transition-old(service-ledger-stage),
+  ::view-transition-new(service-ledger-stage),
+  ::view-transition-old(style-finder-stage),
+  ::view-transition-new(style-finder-stage) {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Masked SplitText line clip helper */
+  .split-line-mask {
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  /* Mandatory Reduced Motion Protection */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .scroll-progress {
+      animation: none !important;
+    }
+
+    .workshop-chapters.has-active-tracking .workshop-chapter {
+      opacity: 1 !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-sand {
+    color: var(--ink-sand);
+  }
+
+  .text-muted {
+    color: var(--ink-muted);
+  }
+}
